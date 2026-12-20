@@ -10,7 +10,7 @@ jobs:
 
       - name: Unzip project
         run: |
-          unzip DoubleMod-Final.zip -d project
+          unzip doublemod-Final-1.21.1.zip -d project
           ls -la project
 
       - name: Set up JDK 21
@@ -19,11 +19,12 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
 
+      - name: Make gradlew executable
+        run: chmod +x project/gradlew
+
       - name: Build with Gradle
         working-directory: project
-        run: |
-          chmod +x gradlew
-          ./gradlew build
+        run: ./gradlew build --no-daemon
 
       - name: Upload Mod JAR
         uses: actions/upload-artifact@v4
